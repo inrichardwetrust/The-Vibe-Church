@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, follow">
     <title>The Vibe | 矩陣節點躍遷中...</title>
-    <!-- 兜底跳轉：0.8 秒後自動跳轉至主站占卜頁 -->
-    <meta http-equiv="refresh" content="1;url=https://www.vibeiching.church/oracle.html">
-    <link rel="canonical" href="https://www.vibeiching.church/oracle.html">
+    <!-- 兜底跳轉：1 秒後自動跳轉至主站占卜頁 -->
+    <meta http-equiv="refresh" content="1;url=https://www.vibeiching.church/oracle">
+    <link rel="canonical" href="https://www.vibeiching.church/oracle">
     <style>
         body {
             background-color: #000;
@@ -49,16 +50,23 @@
         <p>[ 底層協議重構完畢 ]<br>正在將您的意識躍遷至天道主矩陣...</p>
         <p style="font-size: 11px; color: #558855; margin-top: 20px;">
             若未自動跳轉，請手動點擊：<br>
-            👉 <a href="https://www.vibeiching.church/oracle.html">https://www.vibeiching.church/oracle.html</a>
+            👉 <a href="https://www.vibeiching.church/oracle">https://www.vibeiching.church/oracle</a>
         </p>
     </div>
 
     <script>
-        // 毫秒級自動跳轉，保留 UTM 參數
-        setTimeout(function() {
-            var search = window.location.search;
-            window.location.replace("https://www.vibeiching.church/oracle.html" + search);
-        }, 800);
+        (function() {
+            var targetBase = "https://www.vibeiching.church/oracle";
+            var params = new URLSearchParams(window.location.search || "");
+            if (!params.has("utm_source")) {
+                params.set("utm_source", "youtube");
+                params.set("utm_medium", "bridge");
+                params.set("utm_campaign", "github_oracle");
+            }
+            var qs = params.toString();
+            var hash = window.location.hash || "";
+            window.location.replace(targetBase + (qs ? "?" + qs : "") + hash);
+        })();
     </script>
 </body>
 </html>
